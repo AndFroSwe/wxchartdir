@@ -1,4 +1,5 @@
 # Copy images from the current dir to the icons folder in the binary dir
+# Needed for most of the wxdemos
 function(copy_images tgt img_sources img_dests)
   list(LENGTH img_sources src_len)
   list(LENGTH img_dests dest_len)

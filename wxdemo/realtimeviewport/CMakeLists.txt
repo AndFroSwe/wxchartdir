@@ -1,17 +1,17 @@
 add_executable(realtimeviewportapp WIN32
   $<$<PLATFORM_ID:Windows>:
-    realtimeviewport.rc 
+    realtimeviewport.rc
     sample.ico
     >
-  realtimeviewportapp.cpp 
+  realtimeviewportapp.cpp
 )
 target_link_libraries(realtimeviewportapp
-  PUBLIC chartdir wxchartdir
+  PUBLIC chartdir wxchartviewer
   PRIVATE realtimeviewport
 )
 add_library(realtimeviewport realtimeviewport.cpp)
-target_link_libraries(realtimeviewport 
-  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartdir realtimeviewport_randomwalk
+target_link_libraries(realtimeviewport
+  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartviewer realtimeviewport_randomwalk
 )
 target_include_directories(realtimeviewport
   PUBLIC ${wxWidgets_INCLUDE_DIRS}
@@ -38,5 +38,5 @@ set(DEST
 include("${CMAKE_SOURCE_DIR}/cmake/copyimages.cmake")
 copy_images(realtimeviewportapp ${SOURCE} ${DEST})
 
-include("${CMAKE_SOURCE_DIR}/cmake/copydll.cmake")
-copydll(realtimeviewportapp)
+include("${CMAKE_SOURCE_DIR}/cmake/wxchartdir_copydll.cmake")
+wxchartdir_copydll(realtimeviewportapp)

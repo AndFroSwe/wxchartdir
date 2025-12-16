@@ -1,17 +1,17 @@
 add_executable(realtimemeasureapp WIN32
   $<$<PLATFORM_ID:Windows>:
-    realtimemeasure.rc 
+    realtimemeasure.rc
     sample.ico
     >
-  realtimemeasureapp.cpp 
+  realtimemeasureapp.cpp
 )
 target_link_libraries(realtimemeasureapp
-  PUBLIC chartdir wxchartdir
+  PUBLIC chartdir wxchartviewer
   PRIVATE realtimemeasure
 )
 add_library(realtimemeasure realtimemeasure.cpp)
-target_link_libraries(realtimemeasure 
-  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartdir
+target_link_libraries(realtimemeasure
+  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartviewer
 )
 target_include_directories(realtimemeasure
   PUBLIC ${wxWidgets_INCLUDE_DIRS}
@@ -34,5 +34,5 @@ set(DEST
 include("${CMAKE_SOURCE_DIR}/cmake/copyimages.cmake")
 copy_images(realtimemeasureapp ${SOURCE} ${DEST})
 
-include("${CMAKE_SOURCE_DIR}/cmake/copydll.cmake")
-copydll(realtimemeasureapp)
+include("${CMAKE_SOURCE_DIR}/cmake/wxchartdir_copydll.cmake")
+wxchartdir_copydll(realtimemeasureapp)

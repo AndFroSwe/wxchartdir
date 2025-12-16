@@ -1,17 +1,17 @@
 add_executable(wxdemoapp WIN32
   $<$<PLATFORM_ID:Windows>:
-    wxdemo.rc 
+    wxdemo.rc
     sample.ico
     >
-  wxdemoapp.cpp 
+  wxdemoapp.cpp
 )
 target_link_libraries(wxdemoapp PUBLIC wxdemo)
 target_include_directories(wxdemoapp PUBLIC ${wxWidgets_INCLUDE_DIRS})
 
 add_library(wxdemo wxdemo.cpp)
 target_link_libraries(wxdemo
-  PUBLIC chartdir wxchartdir ${wxWidgets_LIBRARIES}
-  PRIVATE hotspotdialog democharts 
+  PUBLIC chartdir wxchartviewer ${wxWidgets_LIBRARIES}
+  PRIVATE hotspotdialog democharts
 )
 target_include_directories(wxdemo PRIVATE ${wxWidgets_INCLUDE_DIRS})
 
@@ -47,16 +47,16 @@ set(DEMO_SOURCES
 
 add_library(democharts ${DEMO_SOURCES} democharts.cpp)
 target_link_libraries(democharts
-  PRIVATE ${wxWidgets_LIBRARIES} chartdir wxchartdir 
+  PRIVATE ${wxWidgets_LIBRARIES} chartdir wxchartviewer
 )
-target_include_directories(democharts 
+target_include_directories(democharts
   PRIVATE ${wxWidgets_INCLUDE_DIRS}
 )
 target_compile_options(democharts PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/FS>)
 
 
-include("${CMAKE_SOURCE_DIR}/cmake/copydll.cmake")
-copydll(wxdemo)
+include("${CMAKE_SOURCE_DIR}/cmake/wxchartdir_copydll.cmake")
+wxchartdir_copydll(wxdemo)
 
 add_custom_command(
   TARGET wxdemoapp POST_BUILD

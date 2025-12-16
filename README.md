@@ -1,4 +1,57 @@
+## Note about the fork
+
 This is a fork that adds CMake build system for wxChartDir.
+
+It can be used as both a standalone project (for example for building the samples and demos) and a submodule.
+To use as a submodule, add the subdirectory to cmake and link to the wxchartdir::wxchartviewer target where it is needed.
+
+There is also a convenience cmake function for copying the
+DLL to the executable output directory, found in the _cmake_ folder in the project.
+
+To build ChartDir samples and wxChartDir demos set
+the WXCHARTDIR_BUILD_CPP_SAMPLES and WXCHARTDIR_BUILD_WXDEMO
+variables accordingly.
+
+Example use:
+
+``` cmake
+# main project CMakeLists.txt
+cmake_minimum_required(VERSION 3.31)
+
+...
+
+# add the submodule
+# note that if the wxchartdir directory is deeper than one level
+# below the root (for example in ./lib/wxchartdir), you either
+# need to include it directly into the root CMakeLists (recommended) or 
+# propagate the cmake module path by adding 
+# set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} PARENT_SCOPE)
+# in the CMakeLists in the subdirectory 
+
+# enable samples and demos (default off)
+set(WXCHARTDIR_BUILD_CPP_SAMPLES ON)
+set(WXCHARTDIR_BUILD_WXDEMO ON)
+
+# add the subdir
+add_subdirectory(wxchartdir) 
+
+# example wxWidgets application that uses library
+add_executable(myApp WIN32 myApp.cpp)
+target_link_libraries(myApp 
+  PRIVATE ${wxWidgets_LIBRARIES} wxchartdir::wxchartviewer
+)
+target_include_directories(myApp
+  PRIVATE ${wxWidgets_INCLUDE_DIRS}
+)
+
+# convenience copying of dll to executable folder 
+include(wxchartdir_copydll)
+wxchartdir_copydll(myApp) # add the executable target here
+
+```
+
+Note that this fork is used by me in my own projects. Therefore, I add functionality as I need it. For example,
+only Windows is supported out of the box although it's entirely possible to add that. I might when I need to run on Linux.
 
 # ![wxChartDir Logo](docs/wxchartdir.png) wxChartDir - ChartDirector based charting components for wxWidgets applications
 

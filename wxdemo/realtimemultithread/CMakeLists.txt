@@ -1,18 +1,18 @@
 add_executable(realtimemultithreadapp WIN32
   $<$<PLATFORM_ID:Windows>:
-    realtimemultithread.rc 
+    realtimemultithread.rc
     sample.ico
     >
-  realtimemultithreadapp.cpp 
+  realtimemultithreadapp.cpp
 )
 target_link_libraries(realtimemultithreadapp
-  PUBLIC chartdir wxchartdir
+  PUBLIC chartdir wxchartviewer
   PRIVATE realtimemultithread
 )
 
 add_library(realtimemultithread realtimemultithread.cpp)
-target_link_libraries(realtimemultithread 
-  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartdir randomwalk
+target_link_libraries(realtimemultithread
+  PUBLIC ${wxWidgets_LIBRARIES} chartdir wxchartviewer randomwalk
 )
 target_include_directories(realtimemultithread
   PUBLIC ${wxWidgets_INCLUDE_DIRS}
@@ -39,5 +39,5 @@ set(DEST
 include("${CMAKE_SOURCE_DIR}/cmake/copyimages.cmake")
 copy_images(realtimemultithreadapp ${SOURCE} ${DEST})
 
-include("${CMAKE_SOURCE_DIR}/cmake/copydll.cmake")
-copydll(realtimemultithreadapp)
+include("${CMAKE_SOURCE_DIR}/cmake/wxchartdir_copydll.cmake")
+wxchartdir_copydll(realtimemultithreadapp)
