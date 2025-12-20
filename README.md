@@ -49,9 +49,7 @@ include(wxchartdir_copydll)
 wxchartdir_copydll(myApp) # add the executable target here
 
 ```
-
-Note that this fork is used by me in my own projects. Therefore, I add functionality as I need it. For example,
-only Windows is supported out of the box although it's entirely possible to add that. I might when I need to run on Linux.
+For the moment, only Windows is supported. wxChartDir has support for Linux, it's just not implemented in the CMake files yet.
 
 # ![wxChartDir Logo](docs/wxchartdir.png) wxChartDir - ChartDirector based charting components for wxWidgets applications
 
