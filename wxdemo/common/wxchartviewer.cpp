@@ -1354,7 +1354,8 @@ wxChartViewer::CommitUpdateChart()
   if (c)
   {
     PaintNow(c);
-    SetMinSize(wxSize(ToDisplayX(c->getDrawArea()->getWidth()), ToDisplayY(c->getDrawArea()->getHeight())));
+    // NOTE: andfro: commented this out since it messes with dynamically adding plot windows to a sizer
+    // SetMinSize(wxSize(ToDisplayX(c->getDrawArea()->getWidth()), ToDisplayY(c->getDrawArea()->getHeight())));
 
     // Get chart metrics
     chartMetrics = c->getChartMetrics();
